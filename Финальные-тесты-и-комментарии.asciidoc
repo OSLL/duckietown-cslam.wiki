@@ -1,4 +1,4 @@
-Финальный вариант детектора маркеров из ветки new_marker_detector показывает следующую статистику количества обрабатываемых кадров 1296x976 в секунду:
+The final version of the marker detector from the `new_marker_detector` branch shows the following statistics of the number of processed 1296x976 frames per second:
 
 |===
    | Hardware            | Library    | FPS
@@ -9,11 +9,11 @@
                          | ArUco      | 76.3
 |===
 
+The final version from new_marker_detector_only_cpp processes a 1296x976 frame with 1 marker in about 30ms, with 3 -- in about 61ms. However, for this, detection is called on the callback argument itself (in order not to make copies -- one takes about 13 ms), which makes it impossible to directly implement image_queue, and hence the simultaneous operation by several ImageProcessors.
 
-Конечный вариант из new_marker_detector_only_cpp обрабатывает кадр 1296x976 с 1 маркером примерно за 30 мс, с 3 -- примерно за 61 мс. Однако для этого детекция вызывается на самом аргументе callback-а (чтобы не делать копирований -- одно занимает около 13 мс), из-за чего становится невозможным напрямую реализовать image_queue, а значит и одновременную работу нескольких ImageProcessor-ов.
+Possible next steps include tasks:
 
-Возможные следующие шаги включают задачи:
-
-* Перенести узел детекции на c++
-* Организовать получение кадров напрямую из контейнера детекции (у авторов ArUco есть также библиотека для работы с камерой RPI)
-* Настроить конфигурацию ArUco на специфику решаемой задачи
+* Move detection node to c++
+* Send images from camera_node via `publish(const boost::shared_ptr<M> &)` (in this case the argument in the callback is allowed to be weak copied)
+* Organize receiving frames directly from the detection container (the authors of ArUco also have a library for working with the RPI camera)
+* Adjust the ArUco configuration to the specifics of the problem being solved
